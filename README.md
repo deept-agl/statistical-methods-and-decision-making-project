@@ -1,106 +1,77 @@
-# 📊 Statistical Methods & Decision Making (SMDM) Project
+# Statistical Methods for Decision Making in Python: descriptive stats, probability and t-tests
 
-This project covers three major statistical case studies:  
-1. **Wholesale Customer Spending Analysis**  
-2. **Undergraduate Student Survey – Probability & Contingency Tables**  
-3. **Hypothesis Testing on Shingle Moisture Content (One-sample & Two-sample T-tests)**  
-
-Each problem applies descriptive statistics, probability theory, measures of variability, outlier detection, and inferential statistics.
+**Three applied statistics case studies in Python: wholesale customer spending (distributions, variability, outliers), a student survey (contingency tables, probability and normality checks), and shingle moisture content (one-sample and two-sample t-tests). Each ends with a business recommendation.**
 
 ---
 
-# 🧩 Problem 1 — Wholesale Customer Analysis (Portugal Distributor)
+## What this project does
 
-Dataset: **440 retailers** × **9 variables** (Channel, Region, Fresh, Milk, Grocery, Frozen, Detergents_Paper, Delicatessen)
+| Problem | Data | Methods |
+|---|---|---|
+| 1. Wholesale customers | `Wholesale Customer.csv`: 440 retailers of a Portuguese distributor, channel and region, annual spend on Fresh, Milk, Grocery, Frozen, Detergents_Paper, Delicatessen | Spend by region and channel, skewness, coefficient of variation, box plots for outliers |
+| 2. Student survey | `Survey-1.csv`: 62 undergraduates × 14 answers (gender, major, plans, employment, laptop, GPA, salary, spending, text messages) | Contingency tables, marginal, joint and conditional probabilities, Shapiro-Wilk normality tests |
+| 3. Shingle moisture | `A & B shingles-1.csv`: 36 type A and 31 type B samples | One-sample t-tests against 0.35 lb per 100 sq ft, two-sample t-test A vs B |
 
-### 🔍 Tasks & Findings
+## Workflow
 
-#### **1. Exploratory Data Analysis**
-- No missing values  
-- Hotel channel & “Other” region record highest spending  
-- All 6 items show **right-skewed distributions**  
-- Delicatessen has **highest skewness**  
-- Fresh is **least skewed**
+```mermaid
+flowchart LR
+    W[Wholesale data] --> D1["Descriptive stats<br/>by region & channel"] --> CV["Skewness · CV<br/>outliers"] --> R1[Stocking advice]
+    S[Survey data] --> CT[Contingency tables] --> PR["Probabilities"] --> SH["Shapiro-Wilk"]
+    M[Shingles A & B] --> T1["ttest_1samp vs 0.35"] --> T2["ttest_ind A vs B"] --> R3[Quality decision]
+```
 
-#### **2. Behaviour Across Region & Channel**
-- Spending patterns differ across items  
-- Grocery & Frozen vary widely across regions  
-- Delicatessen has low and stable spending everywhere  
-- Fresh performs well across hotel and retail channels
+## Prerequisites
 
-#### **3. Variability (Coefficient of Variation)**
-- **Most inconsistent:** Delicatessen (highest CV)  
-- **Least inconsistent:** Fresh (lowest CV)
+- Python 3.9+ and Jupyter
+- `pandas`, `numpy`, `scipy`, `matplotlib`, `seaborn`
 
-#### **4. Outlier Detection**
-- Outliers present in **all six items**, especially in Grocery, Frozen & Delicatessen
+## Setup and run
 
-#### **5. Business Recommendations**
-- Stock more Fresh items (consistent demand)  
-- Avoid overstocking Delicatessen  
-- Retail channel drives strong sales for Milk, Grocery, Detergents_Paper  
-- Hotel channel strong for Fresh & Frozen  
-- Lisbon region has strong retail distribution opportunities
+```bash
+git clone https://github.com/deept-agl/statistical-methods-and-decision-making-project.git
+cd statistical-methods-and-decision-making-project
+pip install pandas numpy scipy matplotlib seaborn jupyter
+jupyter notebook SMDM_Project_DeeptiAgrawal.ipynb
+```
 
----
+The notebook reads **`Wholesale+Customers+Data.csv`**, but the file in the repo is `Wholesale Customer.csv`. Rename it or change the `read_csv` line. The other two files match. The full report is `SMDM Project Report_DeeptiAgrawal.docx`.
 
-# 🧩 Problem 2 — CMSU Student Survey (Contingency Tables & Probability)
+## Results
 
-Dataset: **62 undergraduate students** × **14 survey attributes**
+**Wholesale customers**
+- All six categories are right-skewed. Delicatessen is the most skewed and the most inconsistent (highest CV). Fresh is the least.
+- Every category has outliers.
+- The hotel channel is strong for Fresh and Frozen, and retail for Milk, Grocery and Detergents_Paper.
+- Advice: stock Fresh steadily, don't overstock Delicatessen.
 
-### 🔍 Tasks & Insights
+**Student survey**
+- P(male) = 46.8%, P(female) = 53.2%.
+- P(GPA < 3) = 27.4%.
+- GPA looks normal (Shapiro-Wilk), while salary, spending and text messages don't.
 
-#### **1. Contingency Tables**
-Constructed for:
-- Gender × Major  
-- Gender × Graduation Intention  
-- Gender × Employment  
-- Gender × Computer Type  
+**Shingles**
+- Mean moisture is 0.317 for A and 0.2735 for B. Neither exceeds the 0.35 limit.
+- The two-sample test finds no significant difference between A and B (p > 0.05).
 
-#### **2. Probability Calculations**
-- P(Male) = 46.8%  
-- P(Female) = 53.2%  
-- P(Male & intends to graduate) = 27.4%  
-- P(Female & no laptop) = 6.5%  
-- Conditional major probabilities for male & female students  
-- GPA < 3 occurs for 27.4% of students  
-- Earnings ≥ 50: 22.6% males, 29.0% females
+## Troubleshooting
 
-#### **3. Normality Checks**
-Variables: GPA, Salary, Spending, Text Messages  
-- GPA follows normal distribution (Shapiro test accepted)  
-- Salary, Spending, Text Messages do NOT follow normality
+| Problem | Fix |
+|---|---|
+| `FileNotFoundError: Wholesale+Customers+Data.csv` | Rename `Wholesale Customer.csv` or edit the path. |
+| NaNs in the shingles t-tests | B has fewer rows than A, so the notebook uses `.dropna()`. Keep that. |
 
----
+## What you'll learn
 
-# 🧩 Problem 3 — Moisture Content in Shingles (Hypothesis Testing)
+- Choosing summary statistics for skewed data, and the coefficient of variation
+- Joint and conditional probability from contingency tables
+- Setting up and reading one-sample and two-sample t-tests
+## More from DeeptiBuilds
 
-Dataset:  
-- Shingles A: 36 observations  
-- Shingles B: 31 observations  
-Objective: Validate moisture content ≤ 0.35 pounds per 100 sq ft.
+I build real Snowflake, data engineering and Gen AI projects every week and share the code here.
 
-### 🔍 One-Sample T-Tests
-- Shingles A mean = 0.317 → **within permissible limits**  
-- Shingles B mean = 0.2735 → **within permissible limits**  
-- Null hypothesis not rejected → moisture levels acceptable
+[![YouTube](https://img.shields.io/badge/YouTube-@DeeptiBuilds-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@DeeptiBuilds)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Deepti%20Agrawal-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/deeptiagrawal29)
+[![Medium](https://img.shields.io/badge/Medium-Articles-000000?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@deepti.agl2912)
 
-### 🔍 Two-Sample T-Test
-Hypothesis: μA = μB  
-- p-value > 0.05  
-- **Fail to reject null hypothesis** → moisture levels of A and B are statistically equal
-
----
-
-# 🛠️ Tools & Techniques
-- Python  
-- Pandas, NumPy  
-- SciPy (T-tests)  
-- Matplotlib, Seaborn  
-- Descriptive statistics, CV, outlier analysis  
-- Probability & contingency tables  
-- Normality tests (Shapiro-Wilk)
-
-
-⭐ *If you found this project useful, please star the repository!*
-
+If this helped, a ⭐ on the repo helps other people find it.
